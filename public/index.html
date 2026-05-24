@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gemini AI Chatbot - Boyo Surabaya</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Main Chat Workspace (Centered single-column layout, no sidebar) -->
+    <main class="main-content">
+      <header class="chat-header">
+        <div class="model-selector">
+          <span class="model-name">Boyo AI Chatbot</span>
+          <span class="model-badge">Surabaya Tutor</span>
+        </div>
+      </header>
+
+      <div class="chat-container">
+        <!-- Welcome Screen (Visible by default, hidden via CSS if .message elements exist) -->
+        <div class="welcome-screen" id="welcome-screen">
+          <div class="bot-logo-large">
+            <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2a10 10 0 0 0-7.35 16.76l-.08.08a1 1 0 0 0-.29.7l-.08 1.48a1 1 0 0 0 1 1.05l1.49-.07c.26 0 .5-.1.7-.29l.07-.07A10 10 0 1 0 12 2zm3.53 10.74a1.72 1.72 0 0 1-1.28.51 1.72 1.72 0 0 1-1.28-.51L12 11.66l-1.07 1.08a1.72 1.72 0 0 1-1.28.51 1.72 1.72 0 0 1-1.28-.51 1.72 1.72 0 0 1 0-2.43l1.08-1.07-1.08-1.07a1.72 1.72 0 0 1 0-2.43c.68-.68 1.83-.68 2.56 0L12 8.76l1.07-1.08a1.72 1.72 0 0 1 2.56 0c.68.68.68 1.83 0 2.56l-1.08 1.07 1.08 1.07a1.72 1.72 0 0 1 0 2.43z"/>
+            </svg>
+          </div>
+          <h1>Tanya apapun tentang Kota Surabaya!</h1>
+          <p class="subtitle">Halo! Saya Boyo, tutor sejarah dan budaya Surabaya. Tanyakan seputar sejarah, kebudayaan, landmark, kuliner, dan masyarakat Surabaya.</p>
+          
+          <div class="suggestions-grid">
+            <button class="suggestion-card" onclick="selectSuggestion('Bagaimana asal-usul nama Kota Surabaya?')">
+              <h5>Asal-usul Surabaya</h5>
+              <p>Jelaskan asal-usul nama Surabaya</p>
+            </button>
+            <button class="suggestion-card" onclick="selectSuggestion('Apa sejarah dari Tugu Pahlawan Surabaya?')">
+              <h5>Tugu Pahlawan</h5>
+              <p>Jelaskan sejarah dan maknanya</p>
+            </button>
+            <button class="suggestion-card" onclick="selectSuggestion('Jelaskan tentang makanan khas Rujak Cingur!')">
+              <h5>Kuliner Khas</h5>
+              <p>Apa bahan dan keunikan Rujak Cingur?</p>
+            </button>
+            <button class="suggestion-card" onclick="selectSuggestion('Sebutkan tempat wisata bersejarah di Surabaya!')">
+              <h5>Landmark Kota</h5>
+              <p>Sebutkan beberapa tempat bersejarah</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Chat messages container -->
+        <div id="chat-box" class="chat-box"></div>
+      </div>
+
+      <footer class="input-area">
+        <div class="input-wrapper">
+          <form id="chat-form">
+            <input type="text" id="user-input" placeholder="Tanya Boyo tentang Surabaya..." autocomplete="off" required />
+            <button type="submit" aria-label="Send message">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+              </svg>
+            </button>
+          </form>
+        </div>
+        <div class="disclaimer">
+          Boyo dapat membuat kesalahan. Harap verifikasi informasi penting Anda.
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Inline script for UI interactions (suggestion cards)
+    const userInput = document.getElementById('user-input');
+
+    function selectSuggestion(text) {
+      userInput.value = text;
+      // Focus the input
+      userInput.focus();
+      // Click the form submit button to auto-send
+      const form = document.getElementById('chat-form');
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        submitBtn.click();
+      }
+    }
+  </script>
+</body>
+</html>
